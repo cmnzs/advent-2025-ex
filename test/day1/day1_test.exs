@@ -15,10 +15,28 @@ defmodule Day1Test do
     test "sample" do
       assert Day1.part2(Day1.parseFile("./lib/day1/sample.txt")) == 6
     end
+
+    test "full input" do
+      assert Day1.part2(Day1.parseFile("./lib/day1/input.txt")) == 1135
+    end
+  end
+
+  describe "clamp range" do
+    test "ranges of values" do
+      assert Day1.clampRange(0 - 1) == 99
+      assert Day1.clampRange(0 - 1000) == 0
+      assert Day1.clampRange(0 + 1) == 1
+    end
   end
 
   describe "count crossings" do
     test "right turn" do
+      assert Day1.countCrossings(0, -1) == 0
+      assert Day1.countCrossings(0, -1) == 0
+      assert Day1.countCrossings(0, -99) == 0
+      assert Day1.countCrossings(0, -100) == 1
+      assert Day1.countCrossings(99, 1001) == 11
+      assert Day1.countCrossings(0, 1000) == 10
       assert Day1.countCrossings(30, 540) == 5
       assert Day1.countCrossings(0, 150) == 1
       assert Day1.countCrossings(50, 150) == 2

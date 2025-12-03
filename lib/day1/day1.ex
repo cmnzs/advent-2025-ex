@@ -99,7 +99,7 @@ defmodule Day1 do
 
           # our current position is zero + we are turning by less than the full range
           # therefore no crossing is possible
-          currentPosition == 0 && abs(delta) < 100 ->
+          currentPosition == 0 && abs(delta) <= 100 ->
             0
 
           # the turning amount is less than our current position
@@ -129,7 +129,7 @@ defmodule Day1 do
 
           # we are currently at zero, the turning amount is < total amount
           # therefore not a crossing
-          currentPosition == 0 && abs(delta) < 100 ->
+          currentPosition == 0 && abs(delta) <= 100 ->
             0
 
           # turning by delta keeps us below crossing threshold
@@ -151,15 +151,6 @@ defmodule Day1 do
       else
         0
       end
-
-    # IO.inspect(%{
-    #   currentPosition: currentPosition,
-    #   delta: delta,
-    #   cross: cross,
-    #   atZero: atZero,
-    #   newPosition: newPosition,
-    #   clampedPosition: clampedPosition
-    # })
 
     cross + atZero
   end
