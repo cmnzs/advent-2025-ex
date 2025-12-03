@@ -85,74 +85,67 @@ defmodule Day1 do
     final.crossedZeroCount
   end
 
-  def countCrossings(currentPosition, delta) do
+  def countLeftTurnCrossing(currentPosition, delta) do
+    delta_prime = -Integer.mod(abs(delta), 100)
+    full_rotations = div(abs(delta - delta_prime), 100)
+
+    newPosition = currentPosition + delta_prime
+
+    cond do
+      newPosition > 0 ->
+        full_rotations
+
+      newPosition == 0 ->
+        if currentPosition == 0 do
+          full_rotations
+        else
+          full_rotations + 1
+        end
+
+      newPosition < 0 ->
+        cross =
+          if currentPosition == 0 do
+            0
+          else
+            abs(floor(newPosition / 100))
+          end
+
+        full_rotations + cross
+
+      true ->
+        raise ArgumentError,
+          message:
+            "Invalid position calculation: delta=#{delta}, currentPosition=#{currentPosition}"
+    end
+  end
+
+  def countRightTurnCrossing(currentPosition, delta) do
     newPosition = currentPosition + delta
-    clampedPosition = clampRange(newPosition)
 
-    cross =
-      if delta < 0 do
-        # we are turning left
-        cond do
-          # we turned into zero exactly, this isn't a crossing
-          newPosition == 0 || newPosition == 100 ->
-            0
-
-          # our current position is zero + we are turning by less than the full range
-          # therefore no crossing is possible
-          currentPosition == 0 && abs(delta) <= 100 ->
-            0
-
-          # the turning amount is less than our current position
-          # therefore no cross is possible
-          abs(delta) <= currentPosition ->
-            0
-
-          # delta is greater than current position
-          # currentPosition + delta < 0
-          # aka abs(delta) > currentPosition
-          # means that we are turning by more than our current position
-          abs(delta) > currentPosition ->
-            abs(floor((currentPosition + delta) / 100))
-            # if Integer.mod(newPosition, 100) == 0 do
-            #   abs(floor((currentPosition + delta) / 100))
-            # else
-            #   abs(floor((currentPosition + delta) / 100))
-            # end
-        end
-      else
-        # we are turning right
-        cond do
-          # we turned exactly into zero / 100
-          # therefore not a crossing
-          newPosition == 0 || newPosition == 100 ->
-            0
-
-          # we are currently at zero, the turning amount is < total amount
-          # therefore not a crossing
-          currentPosition == 0 && abs(delta) <= 100 ->
-            0
-
-          # turning by delta keeps us below crossing threshold
-          abs(delta) + currentPosition < 100 ->
-            0
-
-          abs(delta) + currentPosition > 100 ->
-            if Integer.mod(newPosition, 100) == 0 do
-              floor(newPosition / 100) - 1
-            else
-              floor(newPosition / 100)
-            end
-        end
-      end
-
-    atZero =
-      if clampedPosition == 0 do
-        1
-      else
+    cond do
+      newPosition < 100 ->
         0
-      end
 
-    cross + atZero
+      newPosition == 100 ->
+        1
+
+      newPosition > 100 ->
+        floor(newPosition / 100)
+
+      true ->
+        # This should never happen, but if it does:
+        raise ArgumentError,
+          message:
+            "Invalid position calculation: delta=#{delta}, currentPosition=#{currentPosition}"
+    end
+  end
+
+  def countCrossings(currentPosition, delta) do
+    if delta < 0 do
+      countLeftTurnCrossing(currentPosition, delta)
+    else
+      countRightTurnCrossing(currentPosition, delta)
+    end
   end
 
   def clampRange(newPosition) do
