@@ -1,0 +1,39 @@
+defmodule Day1Test do
+  use ExUnit.Case
+
+  describe "part 1" do
+    test "sample" do
+      assert Day1.part1(Day1.parseFile("./lib/day1/sample.txt")) == 3
+    end
+
+    test "full input" do
+      assert Day1.part1(Day1.parseFile("./lib/day1/input.txt")) == 1135
+    end
+  end
+
+  describe "part2" do
+    test "sample" do
+      assert Day1.part2(Day1.parseFile("./lib/day1/sample.txt")) == 6
+    end
+  end
+
+  describe "count crossings" do
+    test "right turn" do
+      assert Day1.countCrossings(30, 540) == 5
+      assert Day1.countCrossings(0, 150) == 1
+      assert Day1.countCrossings(50, 150) == 2
+      assert Day1.countCrossings(0, 100) == 1
+      assert Day1.countCrossings(5, 6) == 0
+      assert Day1.countCrossings(99, 1) == 1
+      assert Day1.countCrossings(99, 2) == 1
+      assert Day1.countCrossings(5, -6) == 1
+      assert Day1.countCrossings(5, -104) == 1
+      assert Day1.countCrossings(5, -105) == 2
+      assert Day1.countCrossings(5, -106) == 2
+      assert Day1.countCrossings(5, -206) == 3
+      assert Day1.countCrossings(5, -207) == 3
+      assert Day1.countCrossings(99, -99) == 1
+      assert Day1.countCrossings(99, -101) == 1
+    end
+  end
+end
