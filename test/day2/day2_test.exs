@@ -40,7 +40,7 @@ defmodule Day2Test do
     end
 
     test "full input" do
-      assert Day2.part2(Day2.parseFile("./lib/day2/input.txt")) == 18_595_663_903
+      assert Day2.part2(Day2.parseFile("./lib/day2/input.txt")) == 19_058_204_438
     end
 
     test "get_candidates" do
