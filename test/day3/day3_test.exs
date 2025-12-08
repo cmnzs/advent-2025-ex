@@ -85,4 +85,33 @@ defmodule Day3Test do
       assert Day3.brute(9111_111_11191) == 99
     end
   end
+
+  describe "part 2" do
+    test "calc" do
+      assert Day3.calc([1, 2, 3]) == 123
+    end
+
+    @tag :only
+    test "p2" do
+      assert Day3.p2(
+               String.split("987654321111111", "", trim: true)
+               |> Enum.map(&String.to_integer/1)
+             ) == 987_654_321_111
+
+      assert Day3.p2(
+               String.split("811111111111119", "", trim: true)
+               |> Enum.map(&String.to_integer/1)
+             ) == 811_111_111_119
+
+      assert Day3.p2(
+               String.split("234234234234278", "", trim: true)
+               |> Enum.map(&String.to_integer/1)
+             ) == 434_234_234_278
+
+      assert Day3.p2(
+               String.split("818181911112111", "", trim: true)
+               |> Enum.map(&String.to_integer/1)
+             ) == 888_911_112_111
+    end
+  end
 end

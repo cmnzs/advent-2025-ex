@@ -15,6 +15,63 @@ defmodule Day3 do
     |> Enum.sum()
   end
 
+  def part2(lines) do
+    Enum.map(lines, &p2/1)
+    |> Enum.sum()
+  end
+
+  # def remove_smallest_keep_order(list, target_length) do
+  #   count = length(list) - target_length
+
+  #   Enum.reduce(1..count, list, fn _, acc ->
+  #     List.delete(acc, Enum.min(acc))
+  #   end)
+  # end
+
+  # def p2(line) do
+  #   remove_smallest_keep_order(line, 12)
+  #   |> Enum.join("")
+  #   |> String.to_integer()
+  # end
+
+  def p2(line) do
+    [h | tail] = line
+    p2(tail, [h])
+  end
+
+  def p2(line, batts) do
+    if length(line) == 0 do
+      calc(batts)
+    else
+      [h | tail] = line
+
+      min_value = Enum.min(batts)
+
+      IO.inspect({batts, min_value, length(batts)}, [{:charlists, :as_lists}, {:label, "batt"}])
+
+      cond do
+        length(batts) < 12 ->
+          p2(tail, batts ++ [h])
+
+        length(batts) >= 12 ->
+          p1 = calc(batts)
+
+          candidate = List.delete(batts, min_value) ++ [h]
+
+          p2 = calc(batts)
+
+          if p1 > p2 do
+            p2(tail, batts)
+          else
+            p2(tail, candidate)
+          end
+
+        true ->
+          p2(tail, batts)
+      end
+    end
+  end
+
   def calculate_joltage(line) when is_binary(line) do
     line
     |> String.split("", trim: true)
@@ -85,7 +142,11 @@ defmodule Day3 do
     end
   end
 
-  def calc({first, second}) do
+  def calc(arg) when is_list(arg) do
+    String.to_integer(Enum.join(arg))
+  end
+
+  def calc({first, second} = arg) when is_tuple(arg) do
     if second == 0 || first == 0 do
       raise ArgumentError,
         message: "should never be zero"
