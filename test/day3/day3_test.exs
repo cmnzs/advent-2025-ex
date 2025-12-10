@@ -87,11 +87,20 @@ defmodule Day3Test do
   end
 
   describe "part 2" do
+    test "sample" do
+      assert Day3.parseFile("./lib/day3/sample.txt")
+             |> Day3.part2() == 3_121_910_778_619
+    end
+
+    test "full input" do
+      assert Day3.parseFile("./lib/day3/input.txt")
+             |> Day3.part2() == 170_449_335_646_486
+    end
+
     test "calc" do
       assert Day3.calc([1, 2, 3]) == 123
     end
 
-    @tag :only
     test "p2" do
       assert Day3.p2(
                String.split("987654321111111", "", trim: true)

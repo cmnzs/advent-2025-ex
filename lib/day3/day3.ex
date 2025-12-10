@@ -16,26 +16,28 @@ defmodule Day3 do
   end
 
   def part2(lines) do
-    Enum.map(lines, &p2/1)
+    lines
+    |> Enum.map(&p2/1)
     |> Enum.sum()
   end
 
-  # def remove_smallest_keep_order(list, target_length) do
-  #   count = length(list) - target_length
+  def p2(line) when is_number(line) do
+    Integer.to_string(line)
+    |> String.split("", trim: true)
+    |> Enum.map(&String.to_integer/1)
+    |> p2()
+  end
 
-  #   Enum.reduce(1..count, list, fn _, acc ->
-  #     List.delete(acc, Enum.min(acc))
-  #   end)
-  # end
-
-  # def p2(line) do
-  #   remove_smallest_keep_order(line, 12)
-  #   |> Enum.join("")
-  #   |> String.to_integer()
+  # def p2(line) when is_binary(line) do
+  #   line
+  #   |> String.split("", trim: true)
+  #   |> Enum.map(&String.to_integer/1)
+  #   |> p2()
   # end
 
   def p2(line) do
     [h | tail] = line
+
     p2(tail, [h])
   end
 
@@ -45,30 +47,37 @@ defmodule Day3 do
     else
       [h | tail] = line
 
-      min_value = Enum.min(batts)
-
-      IO.inspect({batts, min_value, length(batts)}, [{:charlists, :as_lists}, {:label, "batt"}])
-
       cond do
         length(batts) < 12 ->
           p2(tail, batts ++ [h])
 
-        length(batts) >= 12 ->
+        length(batts) == 12 ->
           p1 = calc(batts)
 
-          candidate = List.delete(batts, min_value) ++ [h]
+          candidates = get_candidates(batts, h)
 
-          p2 = calc(batts)
+          best_candidate = Enum.max_by(candidates, &calc/1)
+
+          p2 = calc(best_candidate)
 
           if p1 > p2 do
             p2(tail, batts)
           else
-            p2(tail, candidate)
+            p2(tail, best_candidate)
           end
+
+        length(batts) > 12 ->
+          raise ArgumentError, message: "batt length too long"
 
         true ->
           p2(tail, batts)
       end
+    end
+  end
+
+  def get_candidates(batteries, new_value) do
+    for i <- 0..(length(batteries) - 1) do
+      List.delete_at(batteries, i) ++ [new_value]
     end
   end
 
@@ -118,8 +127,6 @@ defmodule Day3 do
   end
 
   def process(items, best_pair) do
-    # IO.inspect({items, best_pair}, [{:charlists, :as_lists}, {:label, "init"}])
-
     if length(items) == 0 do
       # reached end of list
       calc(best_pair)
@@ -154,10 +161,4 @@ defmodule Day3 do
 
     String.to_integer("#{first}#{second}")
   end
-
-  # def part2(items) do
-  #   items
-  #   |> Enum.flat_map(&processRange2/1)
-  #   |> Enum.sum()
-  # end
 end
